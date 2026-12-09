@@ -25,6 +25,8 @@ func (f *ProcessWorkflowJob) Map(ctx context.Context, _ runtime.Stream, value st
 // MakeProcessWorkflowJob is instantiated once at application startup via its maker function.
 // Fields of this struct are not protected by any synchronization — do not use
 // shared mutable state here without external synchronization.
-func MakeProcessWorkflowJob(ctx context.Context, env environment.ServiceEnvironment) (*ProcessWorkflowJob, error) {
+type ProcessWorkflowJobDependencies struct{}
+
+func MakeProcessWorkflowJob(ctx context.Context, env environment.ServiceEnvironment, _ *ProcessWorkflowJobDependencies) (*ProcessWorkflowJob, error) {
 	return &ProcessWorkflowJob{}, nil
 }
