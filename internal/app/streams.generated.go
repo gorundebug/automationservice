@@ -58,28 +58,28 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.consumeActivityJob, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeActivityJob, env); err != nil {
 		return err
 	}
-	if streams.activityPause, err = transformation.Delay[string](&cfg.Streams.ActivityPause, streams.consumeActivityJob, functions.automationActivityPause); err != nil {
+	if streams.activityPause, err = transformation.Delay[string](&cfg.Streams.ActivityPause, streams.consumeActivityJob, functions.activityPause); err != nil {
 		return err
 	}
-	if streams.processActivityJob, err = transformation.Map[string, string](&cfg.Streams.ProcessActivityJob, streams.activityPause, functions.automationProcessActivityJob); err != nil {
+	if streams.processActivityJob, err = transformation.Map[string, string](&cfg.Streams.ProcessActivityJob, streams.activityPause, functions.processActivityJob); err != nil {
 		return err
 	}
 	if streams.consumeFanOutActivityA, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeFanOutActivityA, env); err != nil {
 		return err
 	}
-	if streams.processFanOutActivityA, err = transformation.Map[string, string](&cfg.Streams.ProcessFanOutActivityA, streams.consumeFanOutActivityA, functions.automationProcessFanoutActivityA); err != nil {
+	if streams.processFanOutActivityA, err = transformation.Map[string, string](&cfg.Streams.ProcessFanOutActivityA, streams.consumeFanOutActivityA, functions.processFanOutActivityA); err != nil {
 		return err
 	}
 	if streams.consumeFanOutActivityB, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeFanOutActivityB, env); err != nil {
 		return err
 	}
-	if streams.processFanOutActivityB, err = transformation.Map[string, string](&cfg.Streams.ProcessFanOutActivityB, streams.consumeFanOutActivityB, functions.automationProcessFanoutActivityB); err != nil {
+	if streams.processFanOutActivityB, err = transformation.Map[string, string](&cfg.Streams.ProcessFanOutActivityB, streams.consumeFanOutActivityB, functions.processFanOutActivityB); err != nil {
 		return err
 	}
 	if streams.consumeFanOutActivityC, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeFanOutActivityC, env); err != nil {
 		return err
 	}
-	if streams.processFanOutActivityC, err = transformation.Map[string, string](&cfg.Streams.ProcessFanOutActivityC, streams.consumeFanOutActivityC, functions.automationProcessFanoutActivityC); err != nil {
+	if streams.processFanOutActivityC, err = transformation.Map[string, string](&cfg.Streams.ProcessFanOutActivityC, streams.consumeFanOutActivityC, functions.processFanOutActivityC); err != nil {
 		return err
 	}
 	if streams.consumeFanOutWorkflowJob, err = transformation.Input[string, any, error](&cfg.Streams.ConsumeFanOutWorkflowJob, env); err != nil {
@@ -94,31 +94,31 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.callFanOutActivityB, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallFanOutActivityB, streams.splitActivityAResult.AddStream()); err != nil {
 		return err
 	}
-	if streams.observeFanOutActivityB, err = transformation.Map[string, string](&cfg.Streams.ObserveFanOutActivityB, streams.callFanOutActivityB, functions.automationObserveFanoutActivityB); err != nil {
+	if streams.observeFanOutActivityB, err = transformation.Map[string, string](&cfg.Streams.ObserveFanOutActivityB, streams.callFanOutActivityB, functions.observeFanOutActivityB); err != nil {
 		return err
 	}
 	if streams.callFanOutActivityC, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallFanOutActivityC, streams.splitActivityAResult.AddStream()); err != nil {
 		return err
 	}
-	if streams.observeFanOutActivityC, err = transformation.Map[string, string](&cfg.Streams.ObserveFanOutActivityC, streams.callFanOutActivityC, functions.automationObserveFanoutActivityC); err != nil {
+	if streams.observeFanOutActivityC, err = transformation.Map[string, string](&cfg.Streams.ObserveFanOutActivityC, streams.callFanOutActivityC, functions.observeFanOutActivityC); err != nil {
 		return err
 	}
 	if streams.consumeSequentialActivityA, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeSequentialActivityA, env); err != nil {
 		return err
 	}
-	if streams.processSequentialActivityA, err = transformation.Map[string, string](&cfg.Streams.ProcessSequentialActivityA, streams.consumeSequentialActivityA, functions.automationProcessSequentialActivityA); err != nil {
+	if streams.processSequentialActivityA, err = transformation.Map[string, string](&cfg.Streams.ProcessSequentialActivityA, streams.consumeSequentialActivityA, functions.processSequentialActivityA); err != nil {
 		return err
 	}
 	if streams.consumeSequentialActivityB, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeSequentialActivityB, env); err != nil {
 		return err
 	}
-	if streams.processSequentialActivityB, err = transformation.Map[string, string](&cfg.Streams.ProcessSequentialActivityB, streams.consumeSequentialActivityB, functions.automationProcessSequentialActivityB); err != nil {
+	if streams.processSequentialActivityB, err = transformation.Map[string, string](&cfg.Streams.ProcessSequentialActivityB, streams.consumeSequentialActivityB, functions.processSequentialActivityB); err != nil {
 		return err
 	}
 	if streams.consumeWorkflowJob, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeWorkflowJob, env); err != nil {
 		return err
 	}
-	if streams.workflowPause, err = transformation.Delay[string](&cfg.Streams.WorkflowPause, streams.consumeWorkflowJob, functions.automationWorkflowPause); err != nil {
+	if streams.workflowPause, err = transformation.Delay[string](&cfg.Streams.WorkflowPause, streams.consumeWorkflowJob, functions.workflowPause); err != nil {
 		return err
 	}
 	if streams.callSequentialActivityA, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallSequentialActivityA, streams.workflowPause); err != nil {
@@ -127,7 +127,7 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.callSequentialActivityB, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallSequentialActivityB, streams.callSequentialActivityA); err != nil {
 		return err
 	}
-	if streams.processWorkflowJob, err = transformation.Map[string, string](&cfg.Streams.ProcessWorkflowJob, streams.callSequentialActivityB, functions.automationProcessWorkflowJob); err != nil {
+	if streams.processWorkflowJob, err = transformation.Map[string, string](&cfg.Streams.ProcessWorkflowJob, streams.callSequentialActivityB, functions.processWorkflowJob); err != nil {
 		return err
 	}
 	if streams.localSchedule, err = transformation.Input[string, any, error](&cfg.Streams.LocalSchedule, env); err != nil {
@@ -139,7 +139,7 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.submitActivityJob, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.SubmitActivityJob, streams.splitOnDemandJobs.AddStream()); err != nil {
 		return err
 	}
-	if streams.observeActivityResult, err = transformation.Map[string, string](&cfg.Streams.ObserveActivityResult, streams.submitActivityJob, functions.automationObserveActivityResult); err != nil {
+	if streams.observeActivityResult, err = transformation.Map[string, string](&cfg.Streams.ObserveActivityResult, streams.submitActivityJob, functions.observeActivityResult); err != nil {
 		return err
 	}
 	if streams.submitFanOutWorkflowJob, err = transformation.Sink[string, error](&cfg.Streams.SubmitFanOutWorkflowJob, streams.splitOnDemandJobs.AddStream()); err != nil {
@@ -148,25 +148,25 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.submitWorkflowJob, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.SubmitWorkflowJob, streams.splitOnDemandJobs.AddStream()); err != nil {
 		return err
 	}
-	if streams.observeWorkflowResult, err = transformation.Map[string, string](&cfg.Streams.ObserveWorkflowResult, streams.submitWorkflowJob, functions.automationObserveWorkflowResult); err != nil {
+	if streams.observeWorkflowResult, err = transformation.Map[string, string](&cfg.Streams.ObserveWorkflowResult, streams.submitWorkflowJob, functions.observeWorkflowResult); err != nil {
 		return err
 	}
 	if streams.temporalActivitySchedule, err = transformation.Input[string, string, error](&cfg.Streams.TemporalActivitySchedule, env); err != nil {
 		return err
 	}
-	if streams.scheduledActivityPause, err = transformation.Delay[string](&cfg.Streams.ScheduledActivityPause, streams.temporalActivitySchedule, functions.automationScheduledActivityPause); err != nil {
+	if streams.scheduledActivityPause, err = transformation.Delay[string](&cfg.Streams.ScheduledActivityPause, streams.temporalActivitySchedule, functions.scheduledActivityPause); err != nil {
 		return err
 	}
-	if streams.processScheduledActivity, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledActivity, streams.scheduledActivityPause, functions.automationProcessScheduledActivity); err != nil {
+	if streams.processScheduledActivity, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledActivity, streams.scheduledActivityPause, functions.processScheduledActivity); err != nil {
 		return err
 	}
 	if streams.temporalWorkflowSchedule, err = transformation.Input[string, string, error](&cfg.Streams.TemporalWorkflowSchedule, env); err != nil {
 		return err
 	}
-	if streams.scheduledWorkflowPause, err = transformation.Delay[string](&cfg.Streams.ScheduledWorkflowPause, streams.temporalWorkflowSchedule, functions.automationScheduledWorkflowPause); err != nil {
+	if streams.scheduledWorkflowPause, err = transformation.Delay[string](&cfg.Streams.ScheduledWorkflowPause, streams.temporalWorkflowSchedule, functions.scheduledWorkflowPause); err != nil {
 		return err
 	}
-	if streams.processScheduledWorkflow, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledWorkflow, streams.scheduledWorkflowPause, functions.automationProcessScheduledWorkflow); err != nil {
+	if streams.processScheduledWorkflow, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledWorkflow, streams.scheduledWorkflowPause, functions.processScheduledWorkflow); err != nil {
 		return err
 	}
 	return err

@@ -3,6 +3,7 @@ package workflow
 import (
 	"context"
 	"fmt"
+	runtimecfg "github.com/gorundebug/servicelib/runtime/config"
 
 	"github.com/gorundebug/servicelib/datasource"
 	datasourceendpoint "github.com/gorundebug/servicelib/datasource/temporal"
@@ -63,7 +64,7 @@ type TemporalWorkflowScheduleSourceDependencies struct{}
 
 // MakeTemporalWorkflowScheduleSource constructs the endpoint function once during service startup.
 func MakeTemporalWorkflowScheduleSource(
-	_ context.Context,
+	_ context.Context, _ *runtimecfg.TemporalEndpointConfig,
 	_ environment.ServiceEnvironment,
 	_ *TemporalWorkflowScheduleSourceDependencies,
 ) (*TemporalWorkflowScheduleSource, error) {

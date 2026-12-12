@@ -2,6 +2,7 @@ package automation
 
 import (
 	"context"
+	runtimecfg "github.com/gorundebug/servicelib/runtime/config"
 	"strings"
 
 	"github.com/gorundebug/servicelib/runtime"
@@ -27,6 +28,6 @@ func (f *ProcessWorkflowJob) Map(ctx context.Context, _ runtime.Stream, value st
 // shared mutable state here without external synchronization.
 type ProcessWorkflowJobDependencies struct{}
 
-func MakeProcessWorkflowJob(ctx context.Context, env environment.ServiceEnvironment, _ *ProcessWorkflowJobDependencies) (*ProcessWorkflowJob, error) {
+func MakeProcessWorkflowJob(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment, _ *ProcessWorkflowJobDependencies) (*ProcessWorkflowJob, error) {
 	return &ProcessWorkflowJob{}, nil
 }

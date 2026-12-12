@@ -51,7 +51,7 @@ func (s *Service) buildRuntime(ctx context.Context) error {
 	if err := s.clients.initClients(ctx, cfg, s, &s.makers); err != nil {
 		return err
 	}
-	if err := s.functions.initFunctions(ctx, s, &s.makers); err != nil {
+	if err := s.functions.initFunctions(ctx, cfg, s, &s.makers); err != nil {
 		return fmt.Errorf("init functions failed: %w", err)
 	}
 	if err := s.customFunctionsInit(ctx); err != nil {
@@ -82,7 +82,7 @@ func (s *Service) buildWorkflowGraph(workflowCtx temporalworkflow.Context, ctx c
 	if err := s.customMakersInit(ctx); err != nil {
 		return fmt.Errorf("custom Workflow makers failed: %w", err)
 	}
-	if err := s.functions.initWorkflowFunctions(workflowCtx, ctx, env, &s.makers); err != nil {
+	if err := s.functions.initWorkflowFunctions(workflowCtx, ctx, cfg, env, &s.makers); err != nil {
 		return fmt.Errorf("init Workflow functions failed: %w", err)
 	}
 	if err := s.customFunctionsInit(ctx); err != nil {
