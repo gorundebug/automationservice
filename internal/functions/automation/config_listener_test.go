@@ -48,7 +48,10 @@ func TestPauseMakersObserveConfigurationReload(t *testing.T) {
 		}
 	}()
 	for _, listener := range env.listeners {
-		listener(snapshot)
+		require.NoError(t, listener.VerifyConfig(snapshot))
+	}
+	for _, listener := range env.listeners {
+		listener.ApplyConfig(snapshot)
 	}
 	readers.Wait()
 	for i, f := range functions {
