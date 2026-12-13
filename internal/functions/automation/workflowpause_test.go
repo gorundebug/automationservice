@@ -13,9 +13,12 @@ import (
 // Use the same Delay contract backed by the Temporal Workflow timer.
 
 func TestWorkflowPause_Duration(t *testing.T) {
-	f := &WorkflowPause{}
-	stream := &automationDelayStream{cfg: &runtimecfg.DelayStreamConfig{Duration: 40}}
-	result := f.Duration(context.Background(), stream, "job")
+	f, err := MakeWorkflowPause(t.Context(), &runtimecfg.DelayStreamConfig{
+		ID:       1,
+		Duration: 40,
+	}, &delayListenerEnvironment{}, nil)
+	assert.NoError(t, err)
+	result := f.Duration(t.Context(), nil, "job")
 	assert.Equal(t, 40*time.Millisecond, result)
 }
 

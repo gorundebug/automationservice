@@ -2,6 +2,7 @@ package automation
 
 import (
 	"context"
+	"sync/atomic"
 	"time"
 
 	"github.com/gorundebug/servicelib/runtime"
@@ -13,23 +14,29 @@ import (
 var _ transformation.DelayFunction[string] = (*ActivityPause)(nil)
 
 // ActivityPause
-type ActivityPause struct{}
+type ActivityPause struct {
+	durationMillis atomic.Int64
+}
 
-func (f *ActivityPause) Duration(_ context.Context, stream runtime.Stream, value string) time.Duration {
-	// Runtime invariant: Delay streams always have *runtimecfg.DelayStreamConfig.
-	// Therefore the type assertion cannot fail.
-	cfg := stream.GetConfig().(*runtimecfg.DelayStreamConfig)
-	return time.Duration(cfg.Duration) * time.Millisecond
+func (f *ActivityPause) Duration(_ context.Context, _ runtime.Stream, value string) time.Duration {
+	return time.Duration(f.durationMillis.Load()) * time.Millisecond
 }
 
 func (f *ActivityPause) DelayError(_ context.Context, _ runtime.Stream, _ string, _ error, _ runtime.Collect[string]) {
 }
 
-// MakeActivityPause is instantiated once at application startup via its maker function.
-// Fields of this struct are not protected by any synchronization — do not use
-// shared mutable state here without external synchronization.
+// MakeActivityPause creates a separate instance for each node at application startup.
+// Duration updates are synchronized with concurrent requests.
 type ActivityPauseDependencies struct{}
 
 func MakeActivityPause(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment, _ *ActivityPauseDependencies) (*ActivityPause, error) {
-	return &ActivityPause{}, nil
+	f := &ActivityPause{}
+	f.durationMillis.Store(int64(cfg.Duration))
+	streamID := cfg.ID
+	env.RegisterConfigListener(func(snapshot *runtimecfg.RuntimeConfig) {
+		if updated, ok := snapshot.GetStreamConfigByID(streamID).(*runtimecfg.DelayStreamConfig); ok {
+			f.durationMillis.Store(int64(updated.Duration))
+		}
+	})
+	return f, nil
 }

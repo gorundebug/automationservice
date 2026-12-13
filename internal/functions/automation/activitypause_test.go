@@ -14,21 +14,22 @@ import (
 
 // Apply the ordinary local Delay while processing an on-demand Temporal Activity.
 
-type automationDelayStream struct{ cfg *runtimecfg.DelayStreamConfig }
+type delayListenerEnvironment struct {
+	environment.ServiceEnvironment
+	listeners []environment.ConfigListener
+}
 
-func (s *automationDelayStream) GetName() string                                { return "Automation delay" }
-func (s *automationDelayStream) GetPipelineName() string                        { return "Automation" }
-func (s *automationDelayStream) GetComponentName() string                       { return "Automation delay" }
-func (s *automationDelayStream) GetTransformationName() string                  { return "Delay" }
-func (s *automationDelayStream) GetTypeName() string                            { return "string" }
-func (s *automationDelayStream) GetID() int                                     { return 1 }
-func (s *automationDelayStream) GetConfig() runtimecfg.StreamConfig             { return s.cfg }
-func (s *automationDelayStream) GetEnvironment() environment.ServiceEnvironment { return nil }
+func (e *delayListenerEnvironment) RegisterConfigListener(listener environment.ConfigListener) {
+	e.listeners = append(e.listeners, listener)
+}
 
 func TestActivityPause_Duration(t *testing.T) {
-	f := &ActivityPause{}
-	stream := &automationDelayStream{cfg: &runtimecfg.DelayStreamConfig{Duration: 25}}
-	result := f.Duration(context.Background(), stream, "job")
+	f, err := MakeActivityPause(t.Context(), &runtimecfg.DelayStreamConfig{
+		ID:       1,
+		Duration: 25,
+	}, &delayListenerEnvironment{}, nil)
+	assert.NoError(t, err)
+	result := f.Duration(t.Context(), nil, "job")
 	assert.Equal(t, 25*time.Millisecond, result)
 }
 

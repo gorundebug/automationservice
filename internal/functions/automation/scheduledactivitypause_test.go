@@ -13,9 +13,12 @@ import (
 // Apply the ordinary local Delay inside an Activity started by Temporal Schedule.
 
 func TestScheduledActivityPause_Duration(t *testing.T) {
-	f := &ScheduledActivityPause{}
-	stream := &automationDelayStream{cfg: &runtimecfg.DelayStreamConfig{Duration: 30}}
-	result := f.Duration(context.Background(), stream, "job")
+	f, err := MakeScheduledActivityPause(t.Context(), &runtimecfg.DelayStreamConfig{
+		ID:       1,
+		Duration: 30,
+	}, &delayListenerEnvironment{}, nil)
+	assert.NoError(t, err)
+	result := f.Duration(t.Context(), nil, "job")
 	assert.Equal(t, 30*time.Millisecond, result)
 }
 
