@@ -27,15 +27,16 @@ type serviceStreams struct {
 	observeFanOutActivityB     runtime.TypedTransformConsumedStream[string, string]
 	callFanOutActivityC        runtime.TypedSinkStreamWithResult[string, string, error]
 	observeFanOutActivityC     runtime.TypedTransformConsumedStream[string, string]
+	temporalActivitySchedule   runtime.TypedInputStream[string, string, error]
+	scheduledActivityPause     runtime.TypedConsumedStream[string]
+	processScheduledActivity   runtime.TypedTransformConsumedStream[string, string]
+	temporalWorkflowSchedule   runtime.TypedInputStream[string, string, error]
+	scheduledWorkflowPause     runtime.TypedConsumedStream[string]
+	processScheduledWorkflow   runtime.TypedTransformConsumedStream[string, string]
 	consumeSequentialActivityA runtime.TypedInputStream[string, string, error]
 	processSequentialActivityA runtime.TypedTransformConsumedStream[string, string]
 	consumeSequentialActivityB runtime.TypedInputStream[string, string, error]
 	processSequentialActivityB runtime.TypedTransformConsumedStream[string, string]
-	consumeWorkflowJob         runtime.TypedInputStream[string, string, error]
-	workflowPause              runtime.TypedConsumedStream[string]
-	callSequentialActivityA    runtime.TypedSinkStreamWithResult[string, string, error]
-	callSequentialActivityB    runtime.TypedSinkStreamWithResult[string, string, error]
-	processWorkflowJob         runtime.TypedTransformConsumedStream[string, string]
 	localSchedule              runtime.TypedInputStream[string, any, error]
 	splitOnDemandJobs          runtime.TypedSplitStream[string]
 	submitActivityJob          runtime.TypedSinkStreamWithResult[string, string, error]
@@ -43,12 +44,11 @@ type serviceStreams struct {
 	submitFanOutWorkflowJob    runtime.TypedSinkStream[string, error]
 	submitWorkflowJob          runtime.TypedSinkStreamWithResult[string, string, error]
 	observeWorkflowResult      runtime.TypedTransformConsumedStream[string, string]
-	temporalActivitySchedule   runtime.TypedInputStream[string, string, error]
-	scheduledActivityPause     runtime.TypedConsumedStream[string]
-	processScheduledActivity   runtime.TypedTransformConsumedStream[string, string]
-	temporalWorkflowSchedule   runtime.TypedInputStream[string, string, error]
-	scheduledWorkflowPause     runtime.TypedConsumedStream[string]
-	processScheduledWorkflow   runtime.TypedTransformConsumedStream[string, string]
+	consumeWorkflowJob         runtime.TypedInputStream[string, string, error]
+	workflowPause              runtime.TypedConsumedStream[string]
+	callSequentialActivityA    runtime.TypedSinkStreamWithResult[string, string, error]
+	callSequentialActivityB    runtime.TypedSinkStreamWithResult[string, string, error]
+	processWorkflowJob         runtime.TypedTransformConsumedStream[string, string]
 }
 
 // initStreams preserves the global topological order, including cross-pipeline links.
@@ -103,6 +103,24 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.observeFanOutActivityC, err = transformation.Map[string, string](&cfg.Streams.ObserveFanOutActivityC, streams.callFanOutActivityC, functions.observeFanOutActivityC); err != nil {
 		return err
 	}
+	if streams.temporalActivitySchedule, err = transformation.Input[string, string, error](&cfg.Streams.TemporalActivitySchedule, env); err != nil {
+		return err
+	}
+	if streams.scheduledActivityPause, err = transformation.Delay[string](&cfg.Streams.ScheduledActivityPause, streams.temporalActivitySchedule, functions.scheduledActivityPause); err != nil {
+		return err
+	}
+	if streams.processScheduledActivity, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledActivity, streams.scheduledActivityPause, functions.processScheduledActivity); err != nil {
+		return err
+	}
+	if streams.temporalWorkflowSchedule, err = transformation.Input[string, string, error](&cfg.Streams.TemporalWorkflowSchedule, env); err != nil {
+		return err
+	}
+	if streams.scheduledWorkflowPause, err = transformation.Delay[string](&cfg.Streams.ScheduledWorkflowPause, streams.temporalWorkflowSchedule, functions.scheduledWorkflowPause); err != nil {
+		return err
+	}
+	if streams.processScheduledWorkflow, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledWorkflow, streams.scheduledWorkflowPause, functions.processScheduledWorkflow); err != nil {
+		return err
+	}
 	if streams.consumeSequentialActivityA, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeSequentialActivityA, env); err != nil {
 		return err
 	}
@@ -113,21 +131,6 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 		return err
 	}
 	if streams.processSequentialActivityB, err = transformation.Map[string, string](&cfg.Streams.ProcessSequentialActivityB, streams.consumeSequentialActivityB, functions.processSequentialActivityB); err != nil {
-		return err
-	}
-	if streams.consumeWorkflowJob, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeWorkflowJob, env); err != nil {
-		return err
-	}
-	if streams.workflowPause, err = transformation.Delay[string](&cfg.Streams.WorkflowPause, streams.consumeWorkflowJob, functions.workflowPause); err != nil {
-		return err
-	}
-	if streams.callSequentialActivityA, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallSequentialActivityA, streams.workflowPause); err != nil {
-		return err
-	}
-	if streams.callSequentialActivityB, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallSequentialActivityB, streams.callSequentialActivityA); err != nil {
-		return err
-	}
-	if streams.processWorkflowJob, err = transformation.Map[string, string](&cfg.Streams.ProcessWorkflowJob, streams.callSequentialActivityB, functions.processWorkflowJob); err != nil {
 		return err
 	}
 	if streams.localSchedule, err = transformation.Input[string, any, error](&cfg.Streams.LocalSchedule, env); err != nil {
@@ -151,22 +154,19 @@ func (streams *serviceStreams) initStreams(ctx context.Context, cfg *config.Conf
 	if streams.observeWorkflowResult, err = transformation.Map[string, string](&cfg.Streams.ObserveWorkflowResult, streams.submitWorkflowJob, functions.observeWorkflowResult); err != nil {
 		return err
 	}
-	if streams.temporalActivitySchedule, err = transformation.Input[string, string, error](&cfg.Streams.TemporalActivitySchedule, env); err != nil {
+	if streams.consumeWorkflowJob, err = transformation.Input[string, string, error](&cfg.Streams.ConsumeWorkflowJob, env); err != nil {
 		return err
 	}
-	if streams.scheduledActivityPause, err = transformation.Delay[string](&cfg.Streams.ScheduledActivityPause, streams.temporalActivitySchedule, functions.scheduledActivityPause); err != nil {
+	if streams.workflowPause, err = transformation.Delay[string](&cfg.Streams.WorkflowPause, streams.consumeWorkflowJob, functions.workflowPause); err != nil {
 		return err
 	}
-	if streams.processScheduledActivity, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledActivity, streams.scheduledActivityPause, functions.processScheduledActivity); err != nil {
+	if streams.callSequentialActivityA, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallSequentialActivityA, streams.workflowPause); err != nil {
 		return err
 	}
-	if streams.temporalWorkflowSchedule, err = transformation.Input[string, string, error](&cfg.Streams.TemporalWorkflowSchedule, env); err != nil {
+	if streams.callSequentialActivityB, err = transformation.SinkWithResult[string, string, error](&cfg.Streams.CallSequentialActivityB, streams.callSequentialActivityA); err != nil {
 		return err
 	}
-	if streams.scheduledWorkflowPause, err = transformation.Delay[string](&cfg.Streams.ScheduledWorkflowPause, streams.temporalWorkflowSchedule, functions.scheduledWorkflowPause); err != nil {
-		return err
-	}
-	if streams.processScheduledWorkflow, err = transformation.Map[string, string](&cfg.Streams.ProcessScheduledWorkflow, streams.scheduledWorkflowPause, functions.processScheduledWorkflow); err != nil {
+	if streams.processWorkflowJob, err = transformation.Map[string, string](&cfg.Streams.ProcessWorkflowJob, streams.callSequentialActivityB, functions.processWorkflowJob); err != nil {
 		return err
 	}
 	return err
@@ -191,6 +191,14 @@ func (streams *serviceStreams) build() error {
 		return err
 	}
 
+	if err := streams.temporalActivitySchedule.SetSource(streams.processScheduledActivity); err != nil {
+		return err
+	}
+
+	if err := streams.temporalWorkflowSchedule.SetSource(streams.processScheduledWorkflow); err != nil {
+		return err
+	}
+
 	if err := streams.consumeSequentialActivityA.SetSource(streams.processSequentialActivityA); err != nil {
 		return err
 	}
@@ -200,14 +208,6 @@ func (streams *serviceStreams) build() error {
 	}
 
 	if err := streams.consumeWorkflowJob.SetSource(streams.processWorkflowJob); err != nil {
-		return err
-	}
-
-	if err := streams.temporalActivitySchedule.SetSource(streams.processScheduledActivity); err != nil {
-		return err
-	}
-
-	if err := streams.temporalWorkflowSchedule.SetSource(streams.processScheduledWorkflow); err != nil {
 		return err
 	}
 

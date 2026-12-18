@@ -2613,7 +2613,7 @@ func MakeConfig() *Config {
 			ActivityPause: cfg.DelayStreamConfig{
 				ID:                  activityPauseStreamID,
 				Name:                "Activity Pause",
-				Pipeline:            "automation",
+				Pipeline:            "activityJob",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeActivityJobStreamID,
 				XPos:                -251,
@@ -2627,7 +2627,7 @@ func MakeConfig() *Config {
 			CallFanOutActivityA: cfg.SinkStreamConfig{
 				ID:         callFanOutActivityAStreamID,
 				Name:       "Call Fan-Out Activity A",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutWorkflowJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   consumeFanOutWorkflowJobStreamID,
 				XPos:       -271,
@@ -2639,7 +2639,7 @@ func MakeConfig() *Config {
 			CallFanOutActivityB: cfg.SinkStreamConfig{
 				ID:         callFanOutActivityBStreamID,
 				Name:       "Call Fan-Out Activity B",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutWorkflowJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   splitActivityAResultStreamID,
 				XPos:       7,
@@ -2651,7 +2651,7 @@ func MakeConfig() *Config {
 			CallFanOutActivityC: cfg.SinkStreamConfig{
 				ID:         callFanOutActivityCStreamID,
 				Name:       "Call Fan-Out Activity C",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutWorkflowJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   splitActivityAResultStreamID,
 				XPos:       317,
@@ -2663,7 +2663,7 @@ func MakeConfig() *Config {
 			CallSequentialActivityA: cfg.SinkStreamConfig{
 				ID:         callSequentialActivityAStreamID,
 				Name:       "Call Sequential Activity A",
-				Pipeline:   "automation",
+				Pipeline:   "workflowJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   workflowPauseStreamID,
 				XPos:       49,
@@ -2675,7 +2675,7 @@ func MakeConfig() *Config {
 			CallSequentialActivityB: cfg.SinkStreamConfig{
 				ID:         callSequentialActivityBStreamID,
 				Name:       "Call Sequential Activity B",
-				Pipeline:   "automation",
+				Pipeline:   "workflowJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   callSequentialActivityAStreamID,
 				XPos:       270,
@@ -2687,7 +2687,7 @@ func MakeConfig() *Config {
 			ConsumeActivityJob: cfg.InputStreamConfig{
 				ID:         consumeActivityJobStreamID,
 				Name:       "Consume Activity Job",
-				Pipeline:   "automation",
+				Pipeline:   "activityJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   processActivityJobStreamID,
 				XPos:       -500,
@@ -2699,7 +2699,7 @@ func MakeConfig() *Config {
 			ConsumeFanOutActivityA: cfg.InputStreamConfig{
 				ID:         consumeFanOutActivityAStreamID,
 				Name:       "Consume Fan-Out Activity A",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutActivityA",
 				IdService:  automationServiceServiceID,
 				IdSource:   processFanOutActivityAStreamID,
 				XPos:       -277,
@@ -2711,7 +2711,7 @@ func MakeConfig() *Config {
 			ConsumeFanOutActivityB: cfg.InputStreamConfig{
 				ID:         consumeFanOutActivityBStreamID,
 				Name:       "Consume Fan-Out Activity B",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutActivityB",
 				IdService:  automationServiceServiceID,
 				IdSource:   processFanOutActivityBStreamID,
 				XPos:       295,
@@ -2723,7 +2723,7 @@ func MakeConfig() *Config {
 			ConsumeFanOutActivityC: cfg.InputStreamConfig{
 				ID:         consumeFanOutActivityCStreamID,
 				Name:       "Consume Fan-Out Activity C",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutActivityC",
 				IdService:  automationServiceServiceID,
 				IdSource:   processFanOutActivityCStreamID,
 				XPos:       553,
@@ -2735,7 +2735,7 @@ func MakeConfig() *Config {
 			ConsumeFanOutWorkflowJob: cfg.InputStreamConfig{
 				ID:         consumeFanOutWorkflowJobStreamID,
 				Name:       "Consume Fan-Out Workflow Job",
-				Pipeline:   "automation",
+				Pipeline:   "fanOutWorkflowJob",
 				IdService:  automationServiceServiceID,
 				XPos:       -635,
 				YPos:       1287,
@@ -2746,7 +2746,7 @@ func MakeConfig() *Config {
 			ConsumeSequentialActivityA: cfg.InputStreamConfig{
 				ID:         consumeSequentialActivityAStreamID,
 				Name:       "Consume Sequential Activity A",
-				Pipeline:   "automation",
+				Pipeline:   "sequentialActivityA",
 				IdService:  automationServiceServiceID,
 				IdSource:   processSequentialActivityAStreamID,
 				XPos:       302,
@@ -2758,7 +2758,7 @@ func MakeConfig() *Config {
 			ConsumeSequentialActivityB: cfg.InputStreamConfig{
 				ID:         consumeSequentialActivityBStreamID,
 				Name:       "Consume Sequential Activity B",
-				Pipeline:   "automation",
+				Pipeline:   "sequentialActivityB",
 				IdService:  automationServiceServiceID,
 				IdSource:   processSequentialActivityBStreamID,
 				XPos:       503,
@@ -2770,7 +2770,7 @@ func MakeConfig() *Config {
 			ConsumeWorkflowJob: cfg.InputStreamConfig{
 				ID:         consumeWorkflowJobStreamID,
 				Name:       "Consume Workflow Job",
-				Pipeline:   "automation",
+				Pipeline:   "workflowJob",
 				IdService:  automationServiceServiceID,
 				IdSource:   processWorkflowJobStreamID,
 				XPos:       -515,
@@ -2782,7 +2782,7 @@ func MakeConfig() *Config {
 			LocalSchedule: cfg.InputStreamConfig{
 				ID:         localScheduleStreamID,
 				Name:       "Local Schedule",
-				Pipeline:   "automation",
+				Pipeline:   "submitAutomationJobs",
 				IdService:  automationServiceServiceID,
 				XPos:       -1250,
 				YPos:       500,
@@ -2793,7 +2793,7 @@ func MakeConfig() *Config {
 			ObserveActivityResult: cfg.MapStreamConfig{
 				ID:                  observeActivityResultStreamID,
 				Name:                "Observe Activity Result",
-				Pipeline:            "automation",
+				Pipeline:            "submitAutomationJobs",
 				IdService:           automationServiceServiceID,
 				IdSource:            submitActivityJobStreamID,
 				XPos:                -500,
@@ -2807,7 +2807,7 @@ func MakeConfig() *Config {
 			ObserveFanOutActivityB: cfg.MapStreamConfig{
 				ID:                  observeFanOutActivityBStreamID,
 				Name:                "Observe Fan-Out Activity B",
-				Pipeline:            "automation",
+				Pipeline:            "fanOutWorkflowJob",
 				IdService:           automationServiceServiceID,
 				IdSource:            callFanOutActivityBStreamID,
 				XPos:                -11,
@@ -2821,7 +2821,7 @@ func MakeConfig() *Config {
 			ObserveFanOutActivityC: cfg.MapStreamConfig{
 				ID:                  observeFanOutActivityCStreamID,
 				Name:                "Observe Fan-Out Activity C",
-				Pipeline:            "automation",
+				Pipeline:            "fanOutWorkflowJob",
 				IdService:           automationServiceServiceID,
 				IdSource:            callFanOutActivityCStreamID,
 				XPos:                587,
@@ -2835,7 +2835,7 @@ func MakeConfig() *Config {
 			ObserveWorkflowResult: cfg.MapStreamConfig{
 				ID:                  observeWorkflowResultStreamID,
 				Name:                "Observe Workflow Result",
-				Pipeline:            "automation",
+				Pipeline:            "submitAutomationJobs",
 				IdService:           automationServiceServiceID,
 				IdSource:            submitWorkflowJobStreamID,
 				XPos:                -650,
@@ -2849,7 +2849,7 @@ func MakeConfig() *Config {
 			ProcessActivityJob: cfg.MapStreamConfig{
 				ID:                  processActivityJobStreamID,
 				Name:                "Process Activity Job",
-				Pipeline:            "automation",
+				Pipeline:            "activityJob",
 				IdService:           automationServiceServiceID,
 				IdSource:            activityPauseStreamID,
 				XPos:                10,
@@ -2863,7 +2863,7 @@ func MakeConfig() *Config {
 			ProcessFanOutActivityA: cfg.MapStreamConfig{
 				ID:                  processFanOutActivityAStreamID,
 				Name:                "Process Fan-Out Activity A",
-				Pipeline:            "automation",
+				Pipeline:            "fanOutActivityA",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeFanOutActivityAStreamID,
 				XPos:                -268,
@@ -2877,7 +2877,7 @@ func MakeConfig() *Config {
 			ProcessFanOutActivityB: cfg.MapStreamConfig{
 				ID:                  processFanOutActivityBStreamID,
 				Name:                "Process Fan-Out Activity B",
-				Pipeline:            "automation",
+				Pipeline:            "fanOutActivityB",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeFanOutActivityBStreamID,
 				XPos:                705,
@@ -2891,7 +2891,7 @@ func MakeConfig() *Config {
 			ProcessFanOutActivityC: cfg.MapStreamConfig{
 				ID:                  processFanOutActivityCStreamID,
 				Name:                "Process Fan-Out Activity C",
-				Pipeline:            "automation",
+				Pipeline:            "fanOutActivityC",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeFanOutActivityCStreamID,
 				XPos:                931,
@@ -2905,7 +2905,7 @@ func MakeConfig() *Config {
 			ProcessScheduledActivity: cfg.MapStreamConfig{
 				ID:                  processScheduledActivityStreamID,
 				Name:                "Process Scheduled Activity",
-				Pipeline:            "automation",
+				Pipeline:            "scheduledActivity",
 				IdService:           automationServiceServiceID,
 				IdSource:            scheduledActivityPauseStreamID,
 				XPos:                -1442,
@@ -2919,7 +2919,7 @@ func MakeConfig() *Config {
 			ProcessScheduledWorkflow: cfg.MapStreamConfig{
 				ID:                  processScheduledWorkflowStreamID,
 				Name:                "Process Scheduled Workflow",
-				Pipeline:            "automation",
+				Pipeline:            "scheduledWorkflow",
 				IdService:           automationServiceServiceID,
 				IdSource:            scheduledWorkflowPauseStreamID,
 				XPos:                -1411,
@@ -2933,7 +2933,7 @@ func MakeConfig() *Config {
 			ProcessSequentialActivityA: cfg.MapStreamConfig{
 				ID:                  processSequentialActivityAStreamID,
 				Name:                "Process Sequential Activity A",
-				Pipeline:            "automation",
+				Pipeline:            "sequentialActivityA",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeSequentialActivityAStreamID,
 				XPos:                568,
@@ -2947,7 +2947,7 @@ func MakeConfig() *Config {
 			ProcessSequentialActivityB: cfg.MapStreamConfig{
 				ID:                  processSequentialActivityBStreamID,
 				Name:                "Process Sequential Activity B",
-				Pipeline:            "automation",
+				Pipeline:            "sequentialActivityB",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeSequentialActivityBStreamID,
 				XPos:                804,
@@ -2961,7 +2961,7 @@ func MakeConfig() *Config {
 			ProcessWorkflowJob: cfg.MapStreamConfig{
 				ID:                  processWorkflowJobStreamID,
 				Name:                "Process Workflow Job",
-				Pipeline:            "automation",
+				Pipeline:            "workflowJob",
 				IdService:           automationServiceServiceID,
 				IdSource:            callSequentialActivityBStreamID,
 				XPos:                -59,
@@ -2975,7 +2975,7 @@ func MakeConfig() *Config {
 			ScheduledActivityPause: cfg.DelayStreamConfig{
 				ID:                  scheduledActivityPauseStreamID,
 				Name:                "Scheduled Activity Pause",
-				Pipeline:            "automation",
+				Pipeline:            "scheduledActivity",
 				IdService:           automationServiceServiceID,
 				IdSource:            temporalActivityScheduleStreamID,
 				XPos:                -1661,
@@ -2989,7 +2989,7 @@ func MakeConfig() *Config {
 			ScheduledWorkflowPause: cfg.DelayStreamConfig{
 				ID:                  scheduledWorkflowPauseStreamID,
 				Name:                "Scheduled Workflow Pause",
-				Pipeline:            "automation",
+				Pipeline:            "scheduledWorkflow",
 				IdService:           automationServiceServiceID,
 				IdSource:            temporalWorkflowScheduleStreamID,
 				XPos:                -1684,
@@ -3003,7 +3003,7 @@ func MakeConfig() *Config {
 			SplitActivityAResult: cfg.SplitStreamConfig{
 				ID:        splitActivityAResultStreamID,
 				Name:      "Split Activity A Result",
-				Pipeline:  "automation",
+				Pipeline:  "fanOutWorkflowJob",
 				IdService: automationServiceServiceID,
 				IdSource:  callFanOutActivityAStreamID,
 				XPos:      40,
@@ -3013,7 +3013,7 @@ func MakeConfig() *Config {
 			SplitOnDemandJobs: cfg.SplitStreamConfig{
 				ID:        splitOnDemandJobsStreamID,
 				Name:      "Split On-Demand Jobs",
-				Pipeline:  "automation",
+				Pipeline:  "submitAutomationJobs",
 				IdService: automationServiceServiceID,
 				IdSource:  localScheduleStreamID,
 				XPos:      -1010,
@@ -3023,7 +3023,7 @@ func MakeConfig() *Config {
 			SubmitActivityJob: cfg.SinkStreamConfig{
 				ID:         submitActivityJobStreamID,
 				Name:       "Submit Activity Job",
-				Pipeline:   "automation",
+				Pipeline:   "submitAutomationJobs",
 				IdService:  automationServiceServiceID,
 				IdSource:   splitOnDemandJobsStreamID,
 				XPos:       -760,
@@ -3035,7 +3035,7 @@ func MakeConfig() *Config {
 			SubmitFanOutWorkflowJob: cfg.SinkStreamConfig{
 				ID:         submitFanOutWorkflowJobStreamID,
 				Name:       "Submit Fan-Out Workflow Job",
-				Pipeline:   "automation",
+				Pipeline:   "submitAutomationJobs",
 				IdService:  automationServiceServiceID,
 				IdSource:   splitOnDemandJobsStreamID,
 				XPos:       -967,
@@ -3047,7 +3047,7 @@ func MakeConfig() *Config {
 			SubmitWorkflowJob: cfg.SinkStreamConfig{
 				ID:         submitWorkflowJobStreamID,
 				Name:       "Submit Workflow Job",
-				Pipeline:   "automation",
+				Pipeline:   "submitAutomationJobs",
 				IdService:  automationServiceServiceID,
 				IdSource:   splitOnDemandJobsStreamID,
 				XPos:       -807,
@@ -3059,7 +3059,7 @@ func MakeConfig() *Config {
 			TemporalActivitySchedule: cfg.InputStreamConfig{
 				ID:         temporalActivityScheduleStreamID,
 				Name:       "Temporal Activity Schedule",
-				Pipeline:   "automation",
+				Pipeline:   "scheduledActivity",
 				IdService:  automationServiceServiceID,
 				IdSource:   processScheduledActivityStreamID,
 				XPos:       -1917,
@@ -3071,7 +3071,7 @@ func MakeConfig() *Config {
 			TemporalWorkflowSchedule: cfg.InputStreamConfig{
 				ID:         temporalWorkflowScheduleStreamID,
 				Name:       "Temporal Workflow Schedule",
-				Pipeline:   "automation",
+				Pipeline:   "scheduledWorkflow",
 				IdService:  automationServiceServiceID,
 				IdSource:   processScheduledWorkflowStreamID,
 				XPos:       -1906,
@@ -3083,7 +3083,7 @@ func MakeConfig() *Config {
 			WorkflowPause: cfg.DelayStreamConfig{
 				ID:                  workflowPauseStreamID,
 				Name:                "Workflow Pause",
-				Pipeline:            "automation",
+				Pipeline:            "workflowJob",
 				IdService:           automationServiceServiceID,
 				IdSource:            consumeWorkflowJobStreamID,
 				XPos:                -233,
@@ -3358,19 +3358,14 @@ func MakeConfig() *Config {
 				From: callSequentialActivityAStreamID,
 				To:   callSequentialActivityBStreamID,
 				CallSemantics: &cfg.CallSemanticsGroup{
-					PriorityTaskPool: &cfg.PriorityTaskPoolCallSemanticsConfig{
-						PoolName: "Default Pool",
-						Priority: 2,
-					},
+					FunctionCall: &cfg.FunctionCallSemanticsConfig{},
 				},
 			},
 			CallSequentialActivityBToProcessWorkflowJob: cfg.LinkConfig{
 				From: callSequentialActivityBStreamID,
 				To:   processWorkflowJobStreamID,
 				CallSemantics: &cfg.CallSemanticsGroup{
-					TaskPool: &cfg.TaskPoolCallSemanticsConfig{
-						PoolName: "Default Pool",
-					},
+					FunctionCall: &cfg.FunctionCallSemanticsConfig{},
 				},
 			},
 			ConsumeActivityJobToActivityPause: cfg.LinkConfig{
@@ -3405,9 +3400,7 @@ func MakeConfig() *Config {
 				From: consumeFanOutWorkflowJobStreamID,
 				To:   callFanOutActivityAStreamID,
 				CallSemantics: &cfg.CallSemanticsGroup{
-					TaskPool: &cfg.TaskPoolCallSemanticsConfig{
-						PoolName: "Default Pool",
-					},
+					FunctionCall: &cfg.FunctionCallSemanticsConfig{},
 				},
 			},
 			ConsumeSequentialActivityAToProcessSequentialActivityA: cfg.LinkConfig{
@@ -3435,29 +3428,21 @@ func MakeConfig() *Config {
 				From: splitActivityAResultStreamID,
 				To:   callFanOutActivityBStreamID,
 				CallSemantics: &cfg.CallSemanticsGroup{
-					PriorityTaskPool: &cfg.PriorityTaskPoolCallSemanticsConfig{
-						PoolName: "Default Pool",
-						Priority: 2,
-					},
+					FunctionCall: &cfg.FunctionCallSemanticsConfig{},
 				},
 			},
 			SplitActivityAResultToCallFanOutActivityC: cfg.LinkConfig{
 				From: splitActivityAResultStreamID,
 				To:   callFanOutActivityCStreamID,
 				CallSemantics: &cfg.CallSemanticsGroup{
-					PriorityTaskPool: &cfg.PriorityTaskPoolCallSemanticsConfig{
-						PoolName: "Default Pool",
-						Priority: 7,
-					},
+					FunctionCall: &cfg.FunctionCallSemanticsConfig{},
 				},
 			},
 			WorkflowPauseToCallSequentialActivityA: cfg.LinkConfig{
 				From: workflowPauseStreamID,
 				To:   callSequentialActivityAStreamID,
 				CallSemantics: &cfg.CallSemanticsGroup{
-					TaskPool: &cfg.TaskPoolCallSemanticsConfig{
-						PoolName: "Default Pool",
-					},
+					FunctionCall: &cfg.FunctionCallSemanticsConfig{},
 				},
 			},
 		},

@@ -24,37 +24,37 @@ type serviceFunctions struct {
 	processFanOutActivityC     *automation.ProcessFanoutActivityC
 	observeFanOutActivityB     *automation.ObserveFanoutActivityB
 	observeFanOutActivityC     *automation.ObserveFanoutActivityC
-	processSequentialActivityA *automation.ProcessSequentialActivityA
-	processSequentialActivityB *automation.ProcessSequentialActivityB
-	workflowPause              *automation.WorkflowPause
-	processWorkflowJob         *automation.ProcessWorkflowJob
-	observeActivityResult      *automation.ObserveActivityResult
-	observeWorkflowResult      *automation.ObserveWorkflowResult
 	scheduledActivityPause     *automation.ScheduledActivityPause
 	processScheduledActivity   *automation.ProcessScheduledActivity
 	scheduledWorkflowPause     *automation.ScheduledWorkflowPause
 	processScheduledWorkflow   *automation.ProcessScheduledWorkflow
+	processSequentialActivityA *automation.ProcessSequentialActivityA
+	processSequentialActivityB *automation.ProcessSequentialActivityB
+	observeActivityResult      *automation.ObserveActivityResult
+	observeWorkflowResult      *automation.ObserveWorkflowResult
+	workflowPause              *automation.WorkflowPause
+	processWorkflowJob         *automation.ProcessWorkflowJob
 
 	consumeActivityJob         *activity.ActivityJobEndpointSource
 	consumeFanOutActivityA     *activity.FanoutActivityAEndpointSource
 	consumeFanOutActivityB     *activity.FanoutActivityBEndpointSource
 	consumeFanOutActivityC     *activity.FanoutActivityCEndpointSource
 	consumeFanOutWorkflowJob   *workflow.FanoutWorkflowJobEndpointSource
-	consumeSequentialActivityA *activity.SequentialActivityAEndpointSource
-	consumeSequentialActivityB *activity.SequentialActivityBEndpointSource
-	consumeWorkflowJob         *workflow.WorkflowJobEndpointSource
-	localSchedule              *cron.LocalScheduleSource
 	temporalActivitySchedule   *activity.TemporalActivityScheduleSource
 	temporalWorkflowSchedule   *workflow.TemporalWorkflowScheduleSource
+	consumeSequentialActivityA *activity.SequentialActivityAEndpointSource
+	consumeSequentialActivityB *activity.SequentialActivityBEndpointSource
+	localSchedule              *cron.LocalScheduleSource
+	consumeWorkflowJob         *workflow.WorkflowJobEndpointSource
 
 	callFanOutActivityA     *activity.FanoutActivityAEndpointSink
 	callFanOutActivityB     *activity.FanoutActivityBEndpointSink
 	callFanOutActivityC     *activity.FanoutActivityCEndpointSink
-	callSequentialActivityA *activity.SequentialActivityAEndpointSink
-	callSequentialActivityB *activity.SequentialActivityBEndpointSink
 	submitActivityJob       *activity.ActivityJobEndpointSink
 	submitFanOutWorkflowJob *workflow.FanoutWorkflowJobEndpointSink
 	submitWorkflowJob       *workflow.WorkflowJobEndpointSink
+	callSequentialActivityA *activity.SequentialActivityAEndpointSink
+	callSequentialActivityB *activity.SequentialActivityBEndpointSink
 }
 
 type makerTaskGroup interface{ Go(func() error) }
@@ -148,48 +148,6 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 			return err
 		})
 	}
-	if makers.processSequentialActivityAMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.processSequentialActivityA, err = makers.processSequentialActivityAMaker(egCtx, &cfg.Streams.ProcessSequentialActivityA, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessSequentialActivityA))
-			return err
-		})
-	}
-	if makers.processSequentialActivityBMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.processSequentialActivityB, err = makers.processSequentialActivityBMaker(egCtx, &cfg.Streams.ProcessSequentialActivityB, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessSequentialActivityB))
-			return err
-		})
-	}
-	if makers.workflowPauseMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.workflowPause, err = makers.workflowPauseMaker(egCtx, &cfg.Streams.WorkflowPause, runtime.StreamMakerEnvironment(env, &cfg.Streams.WorkflowPause))
-			return err
-		})
-	}
-	if makers.processWorkflowJobMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.processWorkflowJob, err = makers.processWorkflowJobMaker(egCtx, &cfg.Streams.ProcessWorkflowJob, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessWorkflowJob))
-			return err
-		})
-	}
-	if makers.observeActivityResultMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.observeActivityResult, err = makers.observeActivityResultMaker(egCtx, &cfg.Streams.ObserveActivityResult, runtime.StreamMakerEnvironment(env, &cfg.Streams.ObserveActivityResult))
-			return err
-		})
-	}
-	if makers.observeWorkflowResultMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.observeWorkflowResult, err = makers.observeWorkflowResultMaker(egCtx, &cfg.Streams.ObserveWorkflowResult, runtime.StreamMakerEnvironment(env, &cfg.Streams.ObserveWorkflowResult))
-			return err
-		})
-	}
 	if makers.scheduledActivityPauseMaker != nil {
 		eg.Go(func() error {
 			var err error
@@ -215,6 +173,48 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 		eg.Go(func() error {
 			var err error
 			functions.processScheduledWorkflow, err = makers.processScheduledWorkflowMaker(egCtx, &cfg.Streams.ProcessScheduledWorkflow, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessScheduledWorkflow))
+			return err
+		})
+	}
+	if makers.processSequentialActivityAMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.processSequentialActivityA, err = makers.processSequentialActivityAMaker(egCtx, &cfg.Streams.ProcessSequentialActivityA, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessSequentialActivityA))
+			return err
+		})
+	}
+	if makers.processSequentialActivityBMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.processSequentialActivityB, err = makers.processSequentialActivityBMaker(egCtx, &cfg.Streams.ProcessSequentialActivityB, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessSequentialActivityB))
+			return err
+		})
+	}
+	if makers.observeActivityResultMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.observeActivityResult, err = makers.observeActivityResultMaker(egCtx, &cfg.Streams.ObserveActivityResult, runtime.StreamMakerEnvironment(env, &cfg.Streams.ObserveActivityResult))
+			return err
+		})
+	}
+	if makers.observeWorkflowResultMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.observeWorkflowResult, err = makers.observeWorkflowResultMaker(egCtx, &cfg.Streams.ObserveWorkflowResult, runtime.StreamMakerEnvironment(env, &cfg.Streams.ObserveWorkflowResult))
+			return err
+		})
+	}
+	if makers.workflowPauseMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.workflowPause, err = makers.workflowPauseMaker(egCtx, &cfg.Streams.WorkflowPause, runtime.StreamMakerEnvironment(env, &cfg.Streams.WorkflowPause))
+			return err
+		})
+	}
+	if makers.processWorkflowJobMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.processWorkflowJob, err = makers.processWorkflowJobMaker(egCtx, &cfg.Streams.ProcessWorkflowJob, runtime.StreamMakerEnvironment(env, &cfg.Streams.ProcessWorkflowJob))
 			return err
 		})
 	}
@@ -254,6 +254,20 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 			return err
 		})
 	}
+	if makers.temporalActivityScheduleMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.temporalActivitySchedule, err = makers.temporalActivityScheduleMaker(egCtx, &cfg.Endpoints.TemporalActivitySchedule, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.TemporalActivitySchedule))
+			return err
+		})
+	}
+	if makers.temporalWorkflowScheduleMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.temporalWorkflowSchedule, err = makers.temporalWorkflowScheduleMaker(egCtx, &cfg.Endpoints.TemporalWorkflowSchedule, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.TemporalWorkflowSchedule))
+			return err
+		})
+	}
 	if makers.consumeSequentialActivityAMaker != nil {
 		eg.Go(func() error {
 			var err error
@@ -268,13 +282,6 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 			return err
 		})
 	}
-	if makers.consumeWorkflowJobMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.consumeWorkflowJob, err = makers.consumeWorkflowJobMaker(egCtx, &cfg.Endpoints.WorkflowJob, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.WorkflowJob))
-			return err
-		})
-	}
 	if makers.localScheduleMaker != nil {
 		eg.Go(func() error {
 			var err error
@@ -282,17 +289,10 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 			return err
 		})
 	}
-	if makers.temporalActivityScheduleMaker != nil {
+	if makers.consumeWorkflowJobMaker != nil {
 		eg.Go(func() error {
 			var err error
-			functions.temporalActivitySchedule, err = makers.temporalActivityScheduleMaker(egCtx, &cfg.Endpoints.TemporalActivitySchedule, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.TemporalActivitySchedule))
-			return err
-		})
-	}
-	if makers.temporalWorkflowScheduleMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.temporalWorkflowSchedule, err = makers.temporalWorkflowScheduleMaker(egCtx, &cfg.Endpoints.TemporalWorkflowSchedule, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.TemporalWorkflowSchedule))
+			functions.consumeWorkflowJob, err = makers.consumeWorkflowJobMaker(egCtx, &cfg.Endpoints.WorkflowJob, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.WorkflowJob))
 			return err
 		})
 	}
@@ -318,20 +318,6 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 			return err
 		})
 	}
-	if makers.callSequentialActivityAMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.callSequentialActivityA, err = makers.callSequentialActivityAMaker(egCtx, &cfg.Endpoints.SequentialActivityA, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.SequentialActivityA))
-			return err
-		})
-	}
-	if makers.callSequentialActivityBMaker != nil {
-		eg.Go(func() error {
-			var err error
-			functions.callSequentialActivityB, err = makers.callSequentialActivityBMaker(egCtx, &cfg.Endpoints.SequentialActivityB, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.SequentialActivityB))
-			return err
-		})
-	}
 	if makers.submitActivityJobMaker != nil {
 		eg.Go(func() error {
 			var err error
@@ -350,6 +336,20 @@ func (functions *serviceFunctions) scheduleFunctions(tasks makerTaskGroup, ctx c
 		eg.Go(func() error {
 			var err error
 			functions.submitWorkflowJob, err = makers.submitWorkflowJobMaker(egCtx, &cfg.Endpoints.WorkflowJob, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.WorkflowJob))
+			return err
+		})
+	}
+	if makers.callSequentialActivityAMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.callSequentialActivityA, err = makers.callSequentialActivityAMaker(egCtx, &cfg.Endpoints.SequentialActivityA, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.SequentialActivityA))
+			return err
+		})
+	}
+	if makers.callSequentialActivityBMaker != nil {
+		eg.Go(func() error {
+			var err error
+			functions.callSequentialActivityB, err = makers.callSequentialActivityBMaker(egCtx, &cfg.Endpoints.SequentialActivityB, runtime.EndpointMakerEnvironment(env, &cfg.Endpoints.SequentialActivityB))
 			return err
 		})
 	}

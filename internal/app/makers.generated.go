@@ -30,37 +30,37 @@ type serviceMakers struct {
 	processFanOutActivityCMaker     func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessFanoutActivityC, error)
 	observeFanOutActivityBMaker     func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveFanoutActivityB, error)
 	observeFanOutActivityCMaker     func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveFanoutActivityC, error)
-	processSequentialActivityAMaker func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityA, error)
-	processSequentialActivityBMaker func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityB, error)
-	workflowPauseMaker              func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.WorkflowPause, error)
-	processWorkflowJobMaker         func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessWorkflowJob, error)
-	observeActivityResultMaker      func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveActivityResult, error)
-	observeWorkflowResultMaker      func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveWorkflowResult, error)
 	scheduledActivityPauseMaker     func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.ScheduledActivityPause, error)
 	processScheduledActivityMaker   func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessScheduledActivity, error)
 	scheduledWorkflowPauseMaker     func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.ScheduledWorkflowPause, error)
 	processScheduledWorkflowMaker   func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessScheduledWorkflow, error)
+	processSequentialActivityAMaker func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityA, error)
+	processSequentialActivityBMaker func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityB, error)
+	observeActivityResultMaker      func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveActivityResult, error)
+	observeWorkflowResultMaker      func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveWorkflowResult, error)
+	workflowPauseMaker              func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.WorkflowPause, error)
+	processWorkflowJobMaker         func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessWorkflowJob, error)
 
 	consumeActivityJobMaker         func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.ActivityJobEndpointSource, error)
 	consumeFanOutActivityAMaker     func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.FanoutActivityAEndpointSource, error)
 	consumeFanOutActivityBMaker     func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.FanoutActivityBEndpointSource, error)
 	consumeFanOutActivityCMaker     func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.FanoutActivityCEndpointSource, error)
 	consumeFanOutWorkflowJobMaker   func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.FanoutWorkflowJobEndpointSource, error)
-	consumeSequentialActivityAMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSource, error)
-	consumeSequentialActivityBMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityBEndpointSource, error)
-	consumeWorkflowJobMaker         func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.WorkflowJobEndpointSource, error)
-	localScheduleMaker              func(ctx context.Context, cfg *runtimecfg.CronEndpointConfig, env environment.ServiceEnvironment) (*cron.LocalScheduleSource, error)
 	temporalActivityScheduleMaker   func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.TemporalActivityScheduleSource, error)
 	temporalWorkflowScheduleMaker   func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.TemporalWorkflowScheduleSource, error)
+	consumeSequentialActivityAMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSource, error)
+	consumeSequentialActivityBMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityBEndpointSource, error)
+	localScheduleMaker              func(ctx context.Context, cfg *runtimecfg.CronEndpointConfig, env environment.ServiceEnvironment) (*cron.LocalScheduleSource, error)
+	consumeWorkflowJobMaker         func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.WorkflowJobEndpointSource, error)
 
 	callFanOutActivityAMaker     func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.FanoutActivityAEndpointSink, error)
 	callFanOutActivityBMaker     func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.FanoutActivityBEndpointSink, error)
 	callFanOutActivityCMaker     func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.FanoutActivityCEndpointSink, error)
-	callSequentialActivityAMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSink, error)
-	callSequentialActivityBMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityBEndpointSink, error)
 	submitActivityJobMaker       func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.ActivityJobEndpointSink, error)
 	submitFanOutWorkflowJobMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.FanoutWorkflowJobEndpointSink, error)
 	submitWorkflowJobMaker       func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.WorkflowJobEndpointSink, error)
+	callSequentialActivityAMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSink, error)
+	callSequentialActivityBMaker func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityBEndpointSink, error)
 }
 
 // A generated default injects no dependencies. When a maker declares any, only
@@ -131,54 +131,6 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 			return automation.MakeObserveFanoutActivityC(ctx, cfg, env, nil)
 		}
 	}
-	if makers.processSequentialActivityAMaker == nil {
-		makers.processSequentialActivityAMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityA, error) {
-			if err := requireNoDeclaredDependencies[automation.ProcessSequentialActivityADependencies]("processSequentialActivityAMaker uses the generated default, but ProcessSequentialActivityADependencies declares fields that only application wiring can supply: install s.makers.processSequentialActivityAMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return automation.MakeProcessSequentialActivityA(ctx, cfg, env, nil)
-		}
-	}
-	if makers.processSequentialActivityBMaker == nil {
-		makers.processSequentialActivityBMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityB, error) {
-			if err := requireNoDeclaredDependencies[automation.ProcessSequentialActivityBDependencies]("processSequentialActivityBMaker uses the generated default, but ProcessSequentialActivityBDependencies declares fields that only application wiring can supply: install s.makers.processSequentialActivityBMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return automation.MakeProcessSequentialActivityB(ctx, cfg, env, nil)
-		}
-	}
-	if makers.workflowPauseMaker == nil {
-		makers.workflowPauseMaker = func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.WorkflowPause, error) {
-			if err := requireNoDeclaredDependencies[automation.WorkflowPauseDependencies]("workflowPauseMaker uses the generated default, but WorkflowPauseDependencies declares fields that only application wiring can supply: install s.makers.workflowPauseMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return automation.MakeWorkflowPause(ctx, cfg, env, nil)
-		}
-	}
-	if makers.processWorkflowJobMaker == nil {
-		makers.processWorkflowJobMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessWorkflowJob, error) {
-			if err := requireNoDeclaredDependencies[automation.ProcessWorkflowJobDependencies]("processWorkflowJobMaker uses the generated default, but ProcessWorkflowJobDependencies declares fields that only application wiring can supply: install s.makers.processWorkflowJobMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return automation.MakeProcessWorkflowJob(ctx, cfg, env, nil)
-		}
-	}
-	if makers.observeActivityResultMaker == nil {
-		makers.observeActivityResultMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveActivityResult, error) {
-			if err := requireNoDeclaredDependencies[automation.ObserveActivityResultDependencies]("observeActivityResultMaker uses the generated default, but ObserveActivityResultDependencies declares fields that only application wiring can supply: install s.makers.observeActivityResultMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return automation.MakeObserveActivityResult(ctx, cfg, env, nil)
-		}
-	}
-	if makers.observeWorkflowResultMaker == nil {
-		makers.observeWorkflowResultMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveWorkflowResult, error) {
-			if err := requireNoDeclaredDependencies[automation.ObserveWorkflowResultDependencies]("observeWorkflowResultMaker uses the generated default, but ObserveWorkflowResultDependencies declares fields that only application wiring can supply: install s.makers.observeWorkflowResultMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return automation.MakeObserveWorkflowResult(ctx, cfg, env, nil)
-		}
-	}
 	if makers.scheduledActivityPauseMaker == nil {
 		makers.scheduledActivityPauseMaker = func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.ScheduledActivityPause, error) {
 			if err := requireNoDeclaredDependencies[automation.ScheduledActivityPauseDependencies]("scheduledActivityPauseMaker uses the generated default, but ScheduledActivityPauseDependencies declares fields that only application wiring can supply: install s.makers.scheduledActivityPauseMaker, or remove the declared fields"); err != nil {
@@ -209,6 +161,54 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 				return nil, err
 			}
 			return automation.MakeProcessScheduledWorkflow(ctx, cfg, env, nil)
+		}
+	}
+	if makers.processSequentialActivityAMaker == nil {
+		makers.processSequentialActivityAMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityA, error) {
+			if err := requireNoDeclaredDependencies[automation.ProcessSequentialActivityADependencies]("processSequentialActivityAMaker uses the generated default, but ProcessSequentialActivityADependencies declares fields that only application wiring can supply: install s.makers.processSequentialActivityAMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return automation.MakeProcessSequentialActivityA(ctx, cfg, env, nil)
+		}
+	}
+	if makers.processSequentialActivityBMaker == nil {
+		makers.processSequentialActivityBMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessSequentialActivityB, error) {
+			if err := requireNoDeclaredDependencies[automation.ProcessSequentialActivityBDependencies]("processSequentialActivityBMaker uses the generated default, but ProcessSequentialActivityBDependencies declares fields that only application wiring can supply: install s.makers.processSequentialActivityBMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return automation.MakeProcessSequentialActivityB(ctx, cfg, env, nil)
+		}
+	}
+	if makers.observeActivityResultMaker == nil {
+		makers.observeActivityResultMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveActivityResult, error) {
+			if err := requireNoDeclaredDependencies[automation.ObserveActivityResultDependencies]("observeActivityResultMaker uses the generated default, but ObserveActivityResultDependencies declares fields that only application wiring can supply: install s.makers.observeActivityResultMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return automation.MakeObserveActivityResult(ctx, cfg, env, nil)
+		}
+	}
+	if makers.observeWorkflowResultMaker == nil {
+		makers.observeWorkflowResultMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ObserveWorkflowResult, error) {
+			if err := requireNoDeclaredDependencies[automation.ObserveWorkflowResultDependencies]("observeWorkflowResultMaker uses the generated default, but ObserveWorkflowResultDependencies declares fields that only application wiring can supply: install s.makers.observeWorkflowResultMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return automation.MakeObserveWorkflowResult(ctx, cfg, env, nil)
+		}
+	}
+	if makers.workflowPauseMaker == nil {
+		makers.workflowPauseMaker = func(ctx context.Context, cfg *runtimecfg.DelayStreamConfig, env environment.ServiceEnvironment) (*automation.WorkflowPause, error) {
+			if err := requireNoDeclaredDependencies[automation.WorkflowPauseDependencies]("workflowPauseMaker uses the generated default, but WorkflowPauseDependencies declares fields that only application wiring can supply: install s.makers.workflowPauseMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return automation.MakeWorkflowPause(ctx, cfg, env, nil)
+		}
+	}
+	if makers.processWorkflowJobMaker == nil {
+		makers.processWorkflowJobMaker = func(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment) (*automation.ProcessWorkflowJob, error) {
+			if err := requireNoDeclaredDependencies[automation.ProcessWorkflowJobDependencies]("processWorkflowJobMaker uses the generated default, but ProcessWorkflowJobDependencies declares fields that only application wiring can supply: install s.makers.processWorkflowJobMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return automation.MakeProcessWorkflowJob(ctx, cfg, env, nil)
 		}
 	}
 
@@ -252,6 +252,22 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 			return workflow.MakeFanoutWorkflowJobEndpointSource(ctx, cfg, env, nil)
 		}
 	}
+	if makers.temporalActivityScheduleMaker == nil {
+		makers.temporalActivityScheduleMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.TemporalActivityScheduleSource, error) {
+			if err := requireNoDeclaredDependencies[activity.TemporalActivityScheduleSourceDependencies]("temporalActivityScheduleMaker uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install s.makers.temporalActivityScheduleMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return activity.MakeTemporalActivityScheduleSource(ctx, cfg, env, nil)
+		}
+	}
+	if makers.temporalWorkflowScheduleMaker == nil {
+		makers.temporalWorkflowScheduleMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.TemporalWorkflowScheduleSource, error) {
+			if err := requireNoDeclaredDependencies[workflow.TemporalWorkflowScheduleSourceDependencies]("temporalWorkflowScheduleMaker uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install s.makers.temporalWorkflowScheduleMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return workflow.MakeTemporalWorkflowScheduleSource(ctx, cfg, env, nil)
+		}
+	}
 	if makers.consumeSequentialActivityAMaker == nil {
 		makers.consumeSequentialActivityAMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSource, error) {
 			if err := requireNoDeclaredDependencies[activity.SequentialActivityAEndpointSourceDependencies]("consumeSequentialActivityAMaker uses the generated default, but SequentialActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install s.makers.consumeSequentialActivityAMaker, or remove the declared fields"); err != nil {
@@ -268,14 +284,6 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 			return activity.MakeSequentialActivityBEndpointSource(ctx, cfg, env, nil)
 		}
 	}
-	if makers.consumeWorkflowJobMaker == nil {
-		makers.consumeWorkflowJobMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.WorkflowJobEndpointSource, error) {
-			if err := requireNoDeclaredDependencies[workflow.WorkflowJobEndpointSourceDependencies]("consumeWorkflowJobMaker uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install s.makers.consumeWorkflowJobMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return workflow.MakeWorkflowJobEndpointSource(ctx, cfg, env, nil)
-		}
-	}
 	if makers.localScheduleMaker == nil {
 		makers.localScheduleMaker = func(ctx context.Context, cfg *runtimecfg.CronEndpointConfig, env environment.ServiceEnvironment) (*cron.LocalScheduleSource, error) {
 			if err := requireNoDeclaredDependencies[cron.LocalScheduleSourceDependencies]("localScheduleMaker uses the generated default, but LocalScheduleSourceDependencies declares fields that only application wiring can supply: install s.makers.localScheduleMaker, or remove the declared fields"); err != nil {
@@ -284,20 +292,12 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 			return cron.MakeLocalScheduleSource(ctx, cfg, env, nil)
 		}
 	}
-	if makers.temporalActivityScheduleMaker == nil {
-		makers.temporalActivityScheduleMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.TemporalActivityScheduleSource, error) {
-			if err := requireNoDeclaredDependencies[activity.TemporalActivityScheduleSourceDependencies]("temporalActivityScheduleMaker uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install s.makers.temporalActivityScheduleMaker, or remove the declared fields"); err != nil {
+	if makers.consumeWorkflowJobMaker == nil {
+		makers.consumeWorkflowJobMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.WorkflowJobEndpointSource, error) {
+			if err := requireNoDeclaredDependencies[workflow.WorkflowJobEndpointSourceDependencies]("consumeWorkflowJobMaker uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install s.makers.consumeWorkflowJobMaker, or remove the declared fields"); err != nil {
 				return nil, err
 			}
-			return activity.MakeTemporalActivityScheduleSource(ctx, cfg, env, nil)
-		}
-	}
-	if makers.temporalWorkflowScheduleMaker == nil {
-		makers.temporalWorkflowScheduleMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*workflow.TemporalWorkflowScheduleSource, error) {
-			if err := requireNoDeclaredDependencies[workflow.TemporalWorkflowScheduleSourceDependencies]("temporalWorkflowScheduleMaker uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install s.makers.temporalWorkflowScheduleMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return workflow.MakeTemporalWorkflowScheduleSource(ctx, cfg, env, nil)
+			return workflow.MakeWorkflowJobEndpointSource(ctx, cfg, env, nil)
 		}
 	}
 
@@ -325,22 +325,6 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 			return activity.MakeFanoutActivityCEndpointSink(ctx, cfg, env, nil)
 		}
 	}
-	if makers.callSequentialActivityAMaker == nil {
-		makers.callSequentialActivityAMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSink, error) {
-			if err := requireNoDeclaredDependencies[activity.SequentialActivityAEndpointSinkDependencies]("callSequentialActivityAMaker uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install s.makers.callSequentialActivityAMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return activity.MakeSequentialActivityAEndpointSink(ctx, cfg, env, nil)
-		}
-	}
-	if makers.callSequentialActivityBMaker == nil {
-		makers.callSequentialActivityBMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityBEndpointSink, error) {
-			if err := requireNoDeclaredDependencies[activity.SequentialActivityBEndpointSinkDependencies]("callSequentialActivityBMaker uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install s.makers.callSequentialActivityBMaker, or remove the declared fields"); err != nil {
-				return nil, err
-			}
-			return activity.MakeSequentialActivityBEndpointSink(ctx, cfg, env, nil)
-		}
-	}
 	if makers.submitActivityJobMaker == nil {
 		makers.submitActivityJobMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.ActivityJobEndpointSink, error) {
 			if err := requireNoDeclaredDependencies[activity.ActivityJobEndpointSinkDependencies]("submitActivityJobMaker uses the generated default, but ActivityJobEndpointSinkDependencies declares fields that only application wiring can supply: install s.makers.submitActivityJobMaker, or remove the declared fields"); err != nil {
@@ -363,6 +347,22 @@ func (makers *serviceMakers) initMakers(ctx context.Context) error {
 				return nil, err
 			}
 			return workflow.MakeWorkflowJobEndpointSink(ctx, cfg, env, nil)
+		}
+	}
+	if makers.callSequentialActivityAMaker == nil {
+		makers.callSequentialActivityAMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityAEndpointSink, error) {
+			if err := requireNoDeclaredDependencies[activity.SequentialActivityAEndpointSinkDependencies]("callSequentialActivityAMaker uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install s.makers.callSequentialActivityAMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return activity.MakeSequentialActivityAEndpointSink(ctx, cfg, env, nil)
+		}
+	}
+	if makers.callSequentialActivityBMaker == nil {
+		makers.callSequentialActivityBMaker = func(ctx context.Context, cfg *runtimecfg.TemporalEndpointConfig, env environment.ServiceEnvironment) (*activity.SequentialActivityBEndpointSink, error) {
+			if err := requireNoDeclaredDependencies[activity.SequentialActivityBEndpointSinkDependencies]("callSequentialActivityBMaker uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install s.makers.callSequentialActivityBMaker, or remove the declared fields"); err != nil {
+				return nil, err
+			}
+			return activity.MakeSequentialActivityBEndpointSink(ctx, cfg, env, nil)
 		}
 	}
 
