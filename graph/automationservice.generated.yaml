@@ -427,12 +427,14 @@ services:
             link11:
                 callSemantics: FunctionCall
                 from: splitActivityAResult
+                order: 1
                 poolName: Default Pool
                 priority: 2
                 to: callFanOutActivityB
             link12:
                 callSemantics: FunctionCall
                 from: splitActivityAResult
+                order: 2
                 poolName: Default Pool
                 priority: 7
                 to: callFanOutActivityC
@@ -770,7 +772,7 @@ services:
         startupHandler: health/startup
         statusHandler: status
 settings:
-    moduleVersion: v0.2.202
+    moduleVersion: v0.2.203
     name: Example
     repoPath: github.com/gorundebug/goexample
 types:
