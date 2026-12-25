@@ -18,11 +18,12 @@ func (f *ProcessFanoutActivityA) Map(ctx context.Context, _ runtime.Stream, valu
 	out.Out(ctx, "fanout:a:"+value)
 }
 
-// MakeProcessFanoutActivityA is instantiated once at application startup via its maker function.
-// Fields of this struct are not protected by any synchronization — do not use
-// shared mutable state here without external synchronization.
+// ProcessFanoutActivityADependencies contains application-owned dependencies for this maker.
 type ProcessFanoutActivityADependencies struct{}
 
+// MakeProcessFanoutActivityA is instantiated once at application startup via its maker function.
+// The returned instance has no built-in synchronization. Protect shared
+// mutable state accessed by its handlers with external synchronization.
 func MakeProcessFanoutActivityA(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment, _ *ProcessFanoutActivityADependencies) (*ProcessFanoutActivityA, error) {
 	return &ProcessFanoutActivityA{}, nil
 }

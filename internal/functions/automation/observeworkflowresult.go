@@ -18,11 +18,12 @@ func (f *ObserveWorkflowResult) Map(ctx context.Context, _ runtime.Stream, value
 	out.Out(ctx, value)
 }
 
-// MakeObserveWorkflowResult is instantiated once at application startup via its maker function.
-// Fields of this struct are not protected by any synchronization — do not use
-// shared mutable state here without external synchronization.
+// ObserveWorkflowResultDependencies contains application-owned dependencies for this maker.
 type ObserveWorkflowResultDependencies struct{}
 
+// MakeObserveWorkflowResult is instantiated once at application startup via its maker function.
+// The returned instance has no built-in synchronization. Protect shared
+// mutable state accessed by its handlers with external synchronization.
 func MakeObserveWorkflowResult(ctx context.Context, cfg *runtimecfg.MapStreamConfig, env environment.ServiceEnvironment, _ *ObserveWorkflowResultDependencies) (*ObserveWorkflowResult, error) {
 	return &ObserveWorkflowResult{}, nil
 }
