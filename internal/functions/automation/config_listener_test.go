@@ -5,10 +5,11 @@ import (
 	"testing"
 	"time"
 
-	appconfig "github.com/gorundebug/automationservice/internal/config"
 	runtimecfg "github.com/gorundebug/servicelib/runtime/config"
 	"github.com/gorundebug/servicelib/transformation"
 	"github.com/stretchr/testify/require"
+
+	appconfig "github.com/gorundebug/automationservice/internal/config"
 )
 
 func TestPauseMakersObserveConfigurationReload(t *testing.T) {
