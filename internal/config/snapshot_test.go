@@ -2,9 +2,10 @@ package config
 
 import (
 	"encoding/json"
+	"testing"
+
 	runtimecfg "github.com/gorundebug/servicelib/runtime/config"
 	"github.com/stretchr/testify/require"
-	"testing"
 )
 
 func TestFrozenConfigurationPreservesArbitraryProperties(t *testing.T) {
